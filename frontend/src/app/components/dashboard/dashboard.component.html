@@ -1,0 +1,46 @@
+<div class="dashboard-container">
+
+  <!-- Header -->
+  <div class="dashboard-header">
+    <h1>🔐 Data Leak Detection Dashboard</h1>
+    <button class="btn-detect" (click)="triggerDetection()">▶ Run Detection Now</button>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid" *ngIf="stats">
+    <div class="stat-card critical">
+      <span class="stat-label">Open Alerts</span>
+      <span class="stat-value">{{ stats.open_alerts }}</span>
+    </div>
+    <div class="stat-card high">
+      <span class="stat-label">Alerts Today</span>
+      <span class="stat-value">{{ stats.alerts_today }}</span>
+    </div>
+    <div class="stat-card medium">
+      <span class="stat-label">Active Sources</span>
+      <span class="stat-value">{{ stats.active_sources }}</span>
+    </div>
+    <div class="stat-card low">
+      <span class="stat-label">Critical</span>
+      <span class="stat-value">{{ stats.by_severity['CRITICAL'] || 0 }}</span>
+    </div>
+  </div>
+
+  <!-- Trend Chart Placeholder -->
+  <div class="trend-section">
+    <h2>Alert Trend (Last 7 Days)</h2>
+    <div class="trend-bars">
+      <div
+        class="trend-bar"
+        *ngFor="let point of trend"
+        [style.height.px]="point.count * 10"
+        [title]="point.date + ': ' + point.count + ' alerts'">
+        <span class="trend-label">{{ point.date | date:'MM/dd' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading" *ngIf="loading">Loading dashboard...</div>
+
+</div>

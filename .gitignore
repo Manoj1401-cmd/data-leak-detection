@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+venv/
+*.egg-info/
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+*.log
+
+# AWS
+.aws/
+*.zip
+
+# DB
+*.sql.bak
+
+# IDE
+.vscode/
+.idea/
+*.DS_Store

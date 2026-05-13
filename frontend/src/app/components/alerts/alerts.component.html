@@ -1,0 +1,54 @@
+<div class="alerts-container">
+  <div class="alerts-header">
+    <h2>🚨 Leak Alerts</h2>
+
+    <!-- Filter Buttons -->
+    <div class="filter-group">
+      <button [class.active]="filter === 'ALL'" (click)="filter = 'ALL'">All</button>
+      <button [class.active]="filter === 'OPEN'" (click)="filter = 'OPEN'">Open</button>
+      <button [class.active]="filter === 'CRITICAL'" (click)="filter = 'CRITICAL'">Critical</button>
+      <button [class.active]="filter === 'HIGH'" (click)="filter = 'HIGH'">High</button>
+      <button [class.active]="filter === 'MEDIUM'" (click)="filter = 'MEDIUM'">Medium</button>
+    </div>
+  </div>
+
+  <div class="loading" *ngIf="loading">Loading alerts...</div>
+
+  <!-- Alerts Table -->
+  <table class="alerts-table" *ngIf="!loading">
+    <thead>
+      <tr>
+        <th>Severity</th>
+        <th>User</th>
+        <th>Source</th>
+        <th>Type</th>
+        <th>Description</th>
+        <th>Detected At</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let alert of filteredAlerts" [class]="getSeverityClass(alert.severity)">
+        <td><span class="badge" [class]="getSeverityClass(alert.severity)">{{ alert.severity }}</span></td>
+        <td>{{ alert.username }}</td>
+        <td>{{ alert.source }}</td>
+        <td>{{ alert.type }}</td>
+        <td class="description">{{ alert.description }}</td>
+        <td>{{ alert.detected_at | date:'short' }}</td>
+        <td>
+          <button
+            class="btn-resolve"
+            *ngIf="!alert.resolved"
+            (click)="resolveAlert(alert.id)">
+            Resolve
+          </button>
+          <span class="resolved-badge" *ngIf="alert.resolved">✔ Resolved</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="empty-state" *ngIf="!loading && filteredAlerts.length === 0">
+    No alerts found.
+  </div>
+</div>
